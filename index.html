@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Word Game</title>
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+}
+.container {
+  margin-top: 80px;
+}
+input {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+}
+button {
+  padding: 10px 20px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #22c55e;
+  color: white;
+  cursor: pointer;
+}
+.game {
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="start">
+  <h1>Введите ник</h1>
+  <input type="text" id="nickname">
+  <br>
+  <button onclick="startGame()">Начать</button>
+</div>
+
+<div class="container game" id="game">
+  <h2 id="player"></h2>
+  <h3 id="question"></h3>
+  <input type="text" id="answer">
+  <br>
+  <button onclick="check()">Ответить</button>
+  <p id="result"></p>
+  <p id="score"></p>
+</div>
+
+<script>
+let name = "";
+let score = 0;
+let index = 0;
+
+const questions = [
+  {q: "Apple", a: "яблоко"},
+  {q: "Dog", a: "собака"},
+  {q: "House", a: "дом"}
+];
+
+function startGame() {
+  const nick = document.getElementById("nickname").value;
+  if (!nick) return alert("Введите ник!");
+
+  name = nick;
+  document.getElementById("start").style.display = "none";
+  document.getElementById("game").style.display = "block";
+  document.getElementById("player").innerText = "Игрок: " + name;
+
+  loadQuestion();
+}
+
+function loadQuestion() {
+  document.getElementById("question").innerText = questions[index].q;
+  document.getElementById("answer").value = "";
+}
+
+function check() {
+  const ans = document.getElementById("answer").value.toLowerCase();
+  const correct = questions[index].a;
+
+  if (ans === correct) {
+    score++;
+    document.getElementById("result").innerText = "✅ Верно!";
+  } else {
+    document.getElementById("result").innerText = "❌ Неправильно";
+  }
+
+  index++;
+
+  if (index < questions.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("question").innerText = "Игра окончена!";
+  }
+
+  document.getElementById("score").innerText = "Счёт: " + score;
+}
+</script>
+
+</body>
+</html>
